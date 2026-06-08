@@ -1,0 +1,4 @@
+# Verifiziert gegen notebooklm-py CLI v0.6.0. Obergrenze, da 0.7.0 Breaking Changes hat.
+notebooklm-py>=0.6,<0.7
+mcp[cli]>=1.0.0
+pydantic>=2.0.0
