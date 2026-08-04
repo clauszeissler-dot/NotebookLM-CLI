@@ -1,24 +1,24 @@
-# NotebookLM CLI — Handbuch
+# NotebookLM CLI: Handbuch
 
-**Version 1.0.0** | Änderungen: siehe [CHANGELOG.md](CHANGELOG.md)
+**Version 1.0.1** | Änderungen: siehe [CHANGELOG.md](CHANGELOG.md)
 
 ## Was ist das hier?
 
-Du kennst Google NotebookLM — das Tool, in dem du Dokumente, PDFs, YouTube-Videos und Webseiten hochlädst und dann Fragen dazu stellst, Podcasts generieren lässt, Quizze erstellst und vieles mehr.
+Du kennst Google NotebookLM: das Tool, in dem du Dokumente, PDFs, YouTube-Videos und Webseiten hochlädst und dann Fragen dazu stellst, Podcasts generieren lässt, Quizze erstellst und vieles mehr.
 
-Normalerweise machst du das alles per Hand in der NotebookLM-Webseite. Mit der `notebooklm-py`-CLI kannst du dieselben Dinge **per Befehl** erledigen — und mit dem beiliegenden Claude-Skill sogar **Claude die Arbeit machen lassen**. Du sagst z. B. „Erstelle ein Notebook, lade diese 5 URLs rein und mach einen Podcast daraus" — und es wird automatisch erledigt, ohne dass du selbst klicken musst.
+Normalerweise machst du das alles per Hand in der NotebookLM-Webseite. Mit der `notebooklm-py`-CLI kannst du dieselben Dinge **per Befehl** erledigen, und mit dem beiliegenden Claude-Skill sogar **Claude die Arbeit machen lassen**. Du sagst z. B. „Erstelle ein Notebook, lade diese 5 URLs rein und mach einen Podcast daraus“, und es wird automatisch erledigt, ohne dass du selbst klicken musst.
 
 **Das funktioniert**, weil eine Open-Source-Community herausgefunden hat, wie NotebookLM intern kommuniziert, und daraus ein Werkzeug ([`notebooklm-py`](https://github.com/teng-lin/notebooklm-py)) gebaut hat, das diese Kommunikation nachahmt.
 
-> **Wichtig — kein offizielles Google-Produkt:** Dies ist **nicht** von Google lizenziert oder mit Google verbunden und basiert auf inoffiziellen Schnittstellen. Google kann die jederzeit ändern (dann funktioniert es kurzzeitig nicht, bis die Community nachzieht). Die Automatisierung eines Kontos verstößt möglicherweise gegen Googles Nutzungsbedingungen und **kann zur Sperrung deines Google-Kontos führen**. Nutze am besten ein **dediziertes Zweitkonto**, niemals dein Hauptkonto, keine geschäftskritischen oder sensiblen Inhalte — und nutze es nicht für Prozesse, die niemals ausfallen dürfen.
+> **Wichtig, kein offizielles Google-Produkt:** Dies ist **nicht** von Google lizenziert oder mit Google verbunden und basiert auf inoffiziellen Schnittstellen. Google kann die jederzeit ändern (dann funktioniert es kurzzeitig nicht, bis die Community nachzieht). Die Automatisierung eines Kontos verstößt möglicherweise gegen Googles Nutzungsbedingungen und **kann zur Sperrung deines Google-Kontos führen**. Nutze am besten ein **dediziertes Zweitkonto**, niemals dein Hauptkonto, keine geschäftskritischen oder sensiblen Inhalte, und nutze es nicht für Prozesse, die niemals ausfallen dürfen.
 
 ---
 
 ## Was kann ich damit machen?
 
-Alles, was NotebookLM in der Webseite kann — und einiges mehr:
+Alles, was NotebookLM in der Webseite kann, und einiges mehr:
 
-**Notebooks verwalten:** Erstellen, auflisten, löschen — alles per Befehl statt per Klick.
+**Notebooks verwalten:** Erstellen, auflisten, löschen, alles per Befehl statt per Klick.
 
 **Wissensbasen aufbauen:** Webseiten, YouTube-Videos, PDFs, Word-Dokumente, Audiodateien und sogar Bilder als Quellen hinzufügen. Auch automatische Web-Recherche zu einem Thema starten.
 
@@ -26,7 +26,7 @@ Alles, was NotebookLM in der Webseite kann — und einiges mehr:
 
 **Inhalte generieren lassen:**
 - Podcasts in verschiedenen Formaten (Tiefenanalyse, kurze Zusammenfassung, Debatte, Kritik)
-- Videos in verschiedenen Stilen (Whiteboard, Anime, Aquarell und mehr)
+- Videos in verschiedenen Stilen (Whiteboard, Anime, Aquarell und mehr) sowie als KI-generiertes Kinofilmmaterial (Cinematic, benötigt Google AI Ultra)
 - Quizze und Lernkarten mit einstellbarem Schwierigkeitsgrad
 - Slide-Decks als PDF oder bearbeitbare PowerPoint
 - Infografiken, Mind Maps, Datentabellen, Study Guides, Blog-Posts
@@ -44,15 +44,15 @@ Alles, was NotebookLM in der Webseite kann — und einiges mehr:
 
 Bevor du loslegst, brauchst du drei Dinge:
 
-1. **Python** (Version 3.10 oder neuer). Wenn du nicht weißt, ob du Python hast: Terminal öffnen (Mac: „Terminal"-App, Windows: „PowerShell") und `python --version` eingeben. Erscheint eine Versionsnummer, hast du Python.
-2. **Ein Google-Konto**, mit dem du NotebookLM nutzt. Du meldest dich einmalig an — danach merkt sich das Werkzeug deine Anmeldung.
+1. **Python** (Version 3.10 oder neuer). Wenn du nicht weißt, ob du Python hast: Terminal öffnen (Mac: „Terminal“-App, Windows: „PowerShell“) und `python --version` eingeben. Erscheint eine Versionsnummer, hast du Python.
+2. **Ein Google-Konto**, mit dem du NotebookLM nutzt. Du meldest dich einmalig an, danach merkt sich das Werkzeug deine Anmeldung.
 3. **Google Chrome** für den einmaligen Login.
 
-Optional: **Claude Code**, wenn Claude die Befehle für dich ausführen soll (siehe Abschnitt „Als Claude-Skill nutzen").
+Optional: **Claude Code**, wenn Claude die Befehle für dich ausführen soll (siehe Abschnitt „Als Claude-Skill nutzen“).
 
 ---
 
-## Einrichtung — Schritt für Schritt
+## Einrichtung: Schritt für Schritt
 
 ### Schritt 1: Isolierte Umgebung anlegen und Werkzeug installieren
 
@@ -62,9 +62,9 @@ Eine virtuelle Umgebung (venv) hält die Abhängigkeiten sauber getrennt.
 # venv anlegen
 python -m venv notebooklm-venv
 
-# aktivieren — macOS / Linux:
+# aktivieren, macOS / Linux:
 source notebooklm-venv/bin/activate
-# aktivieren — Windows (PowerShell):
+# aktivieren, Windows (PowerShell):
 notebooklm-venv\Scripts\Activate.ps1
 
 # Abhängigkeiten installieren (CLI + Playwright für den Browser-Login)
@@ -77,7 +77,7 @@ pip install -r requirements.txt
 notebooklm login --browser chrome
 ```
 
-Es öffnet sich dein Browser. Melde dich mit deinem Google-Konto an — dem Konto, mit dem du auch NotebookLM nutzt. Danach kannst du den Browser-Tab schließen. Die Anmeldung wird gespeichert; du musst das nicht jedes Mal machen.
+Es öffnet sich dein Browser. Melde dich mit deinem Google-Konto an, dem Konto, mit dem du auch NotebookLM nutzt. Danach kannst du den Browser-Tab schließen. Die Anmeldung wird gespeichert; du musst das nicht jedes Mal machen.
 
 ### Schritt 3: Prüfen, ob alles funktioniert
 
@@ -85,9 +85,9 @@ Es öffnet sich dein Browser. Melde dich mit deinem Google-Konto an — dem Kont
 notebooklm auth check --test
 ```
 
-Erscheint „Authenticated", bist du startklar. Kommt stattdessen ein Fehler, `notebooklm login --browser chrome` erneut ausführen.
+Erscheint „Authenticated“, bist du startklar. Kommt stattdessen ein Fehler, `notebooklm login --browser chrome` erneut ausführen.
 
-**Was, wenn mein Server keinen Browser hat?** (z. B. ein gemieteter Root-Server) — Dann die Anmeldung auf deinem normalen Rechner (mit Browser) durchführen und die gespeicherte Sitzung auf den Server kopieren. Ersetze `user` und `dein-server` entsprechend:
+**Was, wenn mein Server keinen Browser hat?** (z. B. ein gemieteter Root-Server): Dann die Anmeldung auf deinem normalen Rechner (mit Browser) durchführen und die gespeicherte Sitzung auf den Server kopieren. Ersetze `user` und `dein-server` entsprechend:
 
 ```bash
 scp -r ~/.notebooklm user@dein-server:~/
@@ -99,7 +99,13 @@ Alternativ die Umgebungsvariable `NOTEBOOKLM_AUTH_JSON` mit dem Inline-Auth-JSON
 
 ## Als Claude-Skill nutzen (optional)
 
-Damit Claude Code die NotebookLM-Befehle kennt und regelkonform ausführt, lege die `SKILL.md` in dein Claude-Skills-Verzeichnis:
+Der einfachste Weg: die CLI installiert den Skill selbst.
+
+```bash
+notebooklm skill install
+```
+
+Das erkennt unterstützte Agenten (u. a. Claude Code) und legt den Skill an der richtigen Stelle ab. Alternativ manuell, falls du die Datei aus diesem Repo direkt nutzen willst:
 
 ```bash
 mkdir -p ~/.claude/skills/notebooklm
@@ -108,12 +114,12 @@ cp SKILL.md ~/.claude/skills/notebooklm/SKILL.md
 
 Ab jetzt kannst du Claude in normaler Sprache bitten, Dinge in NotebookLM zu tun. Beispiele:
 
-- „Erstelle ein NotebookLM-Notebook mit dem Titel ‚Workshop KI'."
-- „Füge diese URL als Quelle hinzu: https://example.com"
-- „Generiere einen kurzen Podcast auf Deutsch aus dem Notebook."
-- „Erstelle ein Quiz mit mittlerem Schwierigkeitsgrad und lade die Lernkarten als Markdown herunter."
+- „Erstelle ein NotebookLM-Notebook mit dem Titel ‚Workshop KI‘.“
+- „Füge diese URL als Quelle hinzu: https://example.com“
+- „Generiere einen kurzen Podcast auf Deutsch aus dem Notebook.“
+- „Erstelle ein Quiz mit mittlerem Schwierigkeitsgrad und lade die Lernkarten als Markdown herunter.“
 
-Du musst keine Befehle kennen — der Skill weiß, welche nötig sind, und fragt bei destruktiven oder lang laufenden Aktionen vorher nach.
+Du musst keine Befehle kennen, der Skill weiß, welche nötig sind, und fragt bei destruktiven oder lang laufenden Aktionen vorher nach.
 
 ---
 
@@ -128,9 +134,9 @@ Du musst diese Befehle nicht auswendig lernen. Wenn du selbst im Terminal arbeit
 | Notebook erstellen | `notebooklm create "Mein Titel"` |
 | Alle Notebooks anzeigen | `notebooklm list` |
 | Ein Notebook auswählen | `notebooklm use <notebook_id>` |
-| Notebook löschen | `notebooklm notebook delete <id>` |
+| Notebook löschen | `notebooklm delete -n <id>` |
 
-Die `<notebook_id>` ist eine lange Zeichenkette, die du beim Erstellen oder Auflisten bekommst. Du kannst auch nur die ersten 6 Zeichen verwenden. Bei parallelen Abläufen immer `-n <notebook_id>` statt `use` nutzen.
+Die `<notebook_id>` ist eine lange Zeichenkette, die du beim Erstellen oder Auflisten bekommst. Du kannst auch nur ein Anfangsstück davon angeben, solange es eindeutig auf genau ein Notebook passt (z. B. matcht `abc` `abc123...`, sofern kein anderes Notebook auch mit `abc` beginnt). Bei parallelen Abläufen immer `-n <notebook_id>` statt `use` nutzen.
 
 ### Quellen hinzufügen
 
@@ -164,6 +170,7 @@ Unterstützte Dateitypen: PDF, Word (DOCX), Text, Markdown, Audio, Video, Bilder
 | Podcast als Debatte | `notebooklm generate audio --format debate` |
 | Video erstellen | `notebooklm generate video` |
 | Video im Whiteboard-Stil | `notebooklm generate video --style whiteboard` |
+| Kinofilm-Video (Veo 3, benötigt AI Ultra) | `notebooklm generate cinematic-video` |
 | Slide-Deck erstellen | `notebooklm generate slide-deck` |
 | Quiz erstellen | `notebooklm generate quiz` |
 | Schwieriges Quiz | `notebooklm generate quiz --difficulty hard` |
@@ -197,11 +204,11 @@ Alle `generate`-Befehle unterstützen zusätzlich `--language <code>` (z. B. `de
 
 ## Beispiel: Von null zum fertigen Schulungsmaterial
 
-Ein kompletter Durchlauf — so könnte es aussehen, wenn du Claude bittest, Schulungsmaterial zu erstellen:
+Ein kompletter Durchlauf, so könnte es aussehen, wenn du Claude bittest, Schulungsmaterial zu erstellen:
 
 **Du sagst zu Claude:**
 
-„Erstelle ein NotebookLM-Notebook mit dem Titel ‚KI-Grundlagen Workshop'. Füge diese drei URLs als Quellen hinzu: [URL1], [URL2], [URL3]. Erstelle dann ein Quiz mit mittlerem Schwierigkeitsgrad, Lernkarten und einen kurzen Podcast. Lade alles herunter."
+„Erstelle ein NotebookLM-Notebook mit dem Titel ‚KI-Grundlagen Workshop‘. Füge diese drei URLs als Quellen hinzu: [URL1], [URL2], [URL3]. Erstelle dann ein Quiz mit mittlerem Schwierigkeitsgrad, Lernkarten und einen kurzen Podcast. Lade alles herunter.“
 
 **Was im Hintergrund passiert:**
 1. Notebook wird erstellt
@@ -218,17 +225,17 @@ Am Ende hast du alle Dateien fertig geliefert.
 
 ## Wenn etwas nicht funktioniert
 
-**„Authentifizierung fehlgeschlagen" oder ähnliche Auth-Fehler** — Die Anmeldung bei Google läuft nach einiger Zeit ab. Einfach `notebooklm login --browser chrome` erneut ausführen.
+**„Authentifizierung fehlgeschlagen“ oder ähnliche Auth-Fehler:** Die Anmeldung bei Google läuft nach einiger Zeit ab. Einfach `notebooklm login --browser chrome` erneut ausführen.
 
-**„Rate limit" oder „zu viele Anfragen"** — NotebookLM erlaubt nur eine bestimmte Anzahl Anfragen in kurzer Zeit. Ein paar Minuten warten und erneut versuchen.
+**„Rate limit“ oder „zu viele Anfragen“:** NotebookLM erlaubt nur eine bestimmte Anzahl Anfragen in kurzer Zeit. Ein paar Minuten warten und erneut versuchen.
 
-**Podcast/Video/Quiz wird nicht fertig** — Die Generierung kann 5 bis 45 Minuten dauern — das ist normal. Status mit `notebooklm artifact list` prüfen. Steht dort „COMPLETED", kannst du herunterladen.
+**Podcast/Video/Quiz wird nicht fertig:** Die meisten Artefakte sind nach wenigen Minuten fertig; Video und Slide-Deck können bis zu rund 30 Minuten dauern, ein Cinematic-Video (Veo 3) laut CLI rund 30 bis 40 Minuten. Status mit `notebooklm artifact list` prüfen. Steht dort „COMPLETED“, kannst du herunterladen.
 
-**Quelle wird nicht erkannt** — Prüfe, ob die Datei kleiner als 200 MB ist und ob das Format unterstützt wird (PDF, DOCX, TXT, Markdown, Audio, Video, Bilder).
+**Quelle wird nicht erkannt:** Prüfe, ob die Datei kleiner als 200 MB ist, unter 500.000 Wörtern liegt und ob das Format unterstützt wird (PDF, DOCX, TXT, Markdown, Audio, Video, Bilder).
 
-**Nichts funktioniert mehr, obwohl es gestern noch ging** — Google hat möglicherweise etwas an NotebookLM geändert. Update durchführen: `pip install --upgrade notebooklm-py`. Siehe auch den nächsten Abschnitt zu Updates.
+**Nichts funktioniert mehr, obwohl es gestern noch ging:** Google hat möglicherweise etwas an NotebookLM geändert. Update durchführen: `pip install --upgrade "notebooklm-py<0.9"`. Siehe auch den nächsten Abschnitt zu Updates.
 
-**Der Allround-Tipp bei jedem Problem:** `notebooklm auth check --test` — das prüft alles und sagt dir, was los ist.
+**Der Allround-Tipp bei jedem Problem:** `notebooklm auth check --test`, das prüft alles und sagt dir, was los ist.
 
 ---
 
@@ -237,11 +244,13 @@ Am Ende hast du alle Dateien fertig geliefert.
 | Dein Plan | Notebooks | Quellen pro Notebook |
 |-----------|-----------|---------------------|
 | Kostenlos (Standard) | 100 | 50 |
-| Plus | 500 | 100 |
+| Plus | 200 | 100 |
 | Pro | 500 | 300 |
-| Ultra | 500 | 600 |
+| Ultra | 500 | 500–600 (je nach Speicher-Tier) |
 
-*(Von Google festgelegt und gelegentlich geändert — im Zweifel im eigenen NotebookLM-Konto prüfen.)*
+Jede einzelne Quelle ist zusätzlich, unabhängig vom Plan, auf maximal 500.000 Wörter bzw. 200 MB begrenzt.
+
+*(Von Google festgelegt und gelegentlich geändert, Stand 04.08.2026. Im Zweifel im eigenen NotebookLM-Konto prüfen.)*
 
 ---
 
@@ -249,7 +258,7 @@ Am Ende hast du alle Dateien fertig geliefert.
 
 Die `notebooklm-py`-Library wird regelmäßig aktualisiert. Du willst wissen, wann ein Update da ist, ohne selbst ständig nachzuschauen.
 
-**So funktioniert es:** Du richtest in einem KI-Tool deiner Wahl (Gemini, ChatGPT, Grok — egal welches) eine wiederkehrende Prüfung ein. Das Tool schaut, ob es eine neue Version gibt. Wenn ja, erstellt es dir eine fertige Nachricht, die du nur in deinen Claude-Chat kopierst. Claude führt das Update dann durch.
+**So funktioniert es:** Du richtest in einem KI-Tool deiner Wahl (Gemini, ChatGPT, Grok, egal welches) eine wiederkehrende Prüfung ein. Das Tool schaut, ob es eine neue Version gibt. Wenn ja, erstellt es dir eine fertige Nachricht, die du nur in deinen Claude-Chat kopierst. Claude führt das Update dann durch.
 
 ### Schritt 1: Prompt kopieren
 
@@ -298,13 +307,13 @@ Fokus auf: Neue Features, Breaking Changes, wichtige Bugfixes.
 
 ### Schritt 2: Regelmäßig prüfen lassen
 
-- **Gemini:** Erstelle einen „Gem" mit dem Prompt als System-Instruktion. Öffne ihn wöchentlich und tippe „Prüfe auf Updates".
-- **ChatGPT:** Erstelle einen Custom GPT mit dem Prompt als Instructions. Öffne ihn wöchentlich und tippe „Check".
+- **Gemini:** Erstelle einen „Gem“ mit dem Prompt als System-Instruktion. Öffne ihn wöchentlich und tippe „Prüfe auf Updates“.
+- **ChatGPT:** Erstelle einen Custom GPT mit dem Prompt als Instructions. Öffne ihn wöchentlich und tippe „Check“.
 - **Grok:** Speichere den Prompt als Konversation und führe sie wöchentlich erneut aus.
 
 ### Schritt 3: Update durchführen
 
-Meldet dein Monitor eine neue Version, bekommst du einen fertigen Text-Block. Den kopierst du in deinen Claude-Chat — den Chat, in dem du den Skill eingerichtet hast. Claude erledigt den Rest: Library aktualisieren, prüfen, ob alles funktioniert, und dir sagen, was sich geändert hat.
+Meldet dein Monitor eine neue Version, bekommst du einen fertigen Text-Block. Den kopierst du in deinen Claude-Chat, den Chat, in dem du den Skill eingerichtet hast. Claude erledigt den Rest: Library aktualisieren, prüfen, ob alles funktioniert, und dir sagen, was sich geändert hat.
 
 ### Für Fortgeschrittene: Vollautomatisch mit n8n
 
@@ -324,6 +333,6 @@ Jeden Montag 9:00 Uhr
 
 ## Lizenz
 
-Dieses Projekt ist **Public Domain** ([The Unlicense](https://unlicense.org)) — ohne jede Bedingung frei verwendbar, anpassbar und weitergebbar, für jeden Zweck. Die zugrundeliegende `notebooklm-py`-Library hat ihre eigene Lizenz.
+Dieses Projekt ist **Public Domain** ([The Unlicense](https://unlicense.org)), ohne jede Bedingung frei verwendbar, anpassbar und weitergebbar, für jeden Zweck. Die zugrundeliegende `notebooklm-py`-Library hat ihre eigene Lizenz.
 
 NotebookLM ist ein Produkt von Google. Dieses Projekt ist nicht mit Google verbunden.

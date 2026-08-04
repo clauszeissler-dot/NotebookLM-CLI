@@ -1,6 +1,6 @@
 ---
 name: notebooklm
-version: 1.0.0
+version: 1.0.1
 description: >
   Programmatischer Zugriff auf Google NotebookLM via notebooklm-py CLI.
   Notebooks erstellen, Sources hinzufügen (URLs, YouTube, PDFs, Audio, Video, Bilder),
@@ -14,13 +14,13 @@ description: >
 
 # NotebookLM Automation
 
-Programmatischer Zugriff auf Google NotebookLM — inklusive Features die es in der Web-UI nicht gibt.
+Programmatischer Zugriff auf Google NotebookLM, inklusive Features die es in der Web-UI nicht gibt.
 Basiert auf der notebooklm-py CLI (https://github.com/teng-lin/notebooklm-py).
 
 ## Voraussetzungen
 
 ```bash
-pip install notebooklm-py
+pip install "notebooklm-py>=0.8,<0.9"
 notebooklm login          # Browser-Auth, einmalig
 notebooklm list           # Prüfen ob Auth funktioniert
 ```
@@ -45,10 +45,10 @@ Bei parallelen Agenten: Immer `-n <notebook_id>` nutzen statt `notebooklm use`.
 - `notebooklm source add`
 
 **Vorher fragen:**
-- `notebooklm delete` — destruktiv
-- `notebooklm generate *` — dauert lang, kann fehlschlagen
-- `notebooklm download *` — schreibt ins Dateisystem
-- `notebooklm ask "..." --save-as-note` — schreibt eine Notiz
+- `notebooklm delete` (destruktiv)
+- `notebooklm generate *` (dauert lang, kann fehlschlagen)
+- `notebooklm download *` (schreibt ins Dateisystem)
+- `notebooklm ask "..." --save-as-note` (schreibt eine Notiz)
 
 ## Kurzreferenz
 
@@ -76,7 +76,6 @@ Bei parallelen Agenten: Immer `-n <notebook_id>` nutzen statt `notebooklm use`.
 | Antwort als Notiz | `notebooklm ask "Frage" --save-as-note` |
 | Konversation fortsetzen | `notebooklm ask "Frage" -c <conversation_id>` |
 | History anzeigen | `notebooklm history` |
-| History als Notiz | `notebooklm history --save` |
 | Source-Volltext | `notebooklm source fulltext <source_id>` |
 | Source-Guide | `notebooklm source guide <source_id>` |
 | Podcast generieren | `notebooklm generate audio "Instruktionen"` |
@@ -99,7 +98,7 @@ Bei parallelen Agenten: Immer `-n <notebook_id>` nutzen statt `notebooklm use`.
 | Flashcards (JSON) | `notebooklm download flashcards cards.json` |
 | Flashcards (Markdown) | `notebooklm download flashcards --format markdown cards.md` |
 | Infografik | `notebooklm download infographic ./infographic.png` |
-| Notebook löschen | `notebooklm notebook delete <id>` |
+| Notebook löschen | `notebooklm delete -n <id>` |
 | Sprachen auflisten | `notebooklm language list` |
 | Sprache setzen | `notebooklm language set de` |
 
@@ -110,7 +109,7 @@ Alle generate-Befehle unterstützen: `-s` (bestimmte Sources), `--language`, `--
 | Typ | Befehl | Optionen | Download |
 |-----|--------|----------|----------|
 | Podcast | `generate audio` | `--format [deep-dive\|brief\|critique\|debate]`, `--length [short\|default\|long]` | .mp3 |
-| Video | `generate video` | `--format [explainer\|brief]`, `--style [auto\|classic\|whiteboard\|kawaii\|anime\|watercolor\|retro-print\|heritage\|paper-craft]` | .mp4 |
+| Video | `generate video` | `--format [explainer\|brief\|cinematic\|short]`, `--style [auto\|custom\|classic\|whiteboard\|kawaii\|anime\|watercolor\|retro-print\|heritage\|paper-craft]`, `--style-prompt` (mit `--style custom`) | .mp4 |
 | Slide Deck | `generate slide-deck` | `--format [detailed\|presenter]`, `--length [default\|short]` | .pdf / .pptx |
 | Slide Revision | `generate revise-slide "prompt" --artifact <id> --slide N` | `--wait` | *(Deck neu laden)* |
 | Infografik | `generate infographic` | `--orientation [landscape\|portrait\|square]`, `--detail [concise\|standard\|detailed]`, `--style [auto\|sketch-note\|professional\|bento-grid\|editorial\|instructional\|bricks\|clay\|anime\|kawaii\|scientific]` | .png |
@@ -119,6 +118,11 @@ Alle generate-Befehle unterstützen: `-s` (bestimmte Sources), `--language`, `--
 | Datentabelle | `generate data-table` | Beschreibung erforderlich | .csv |
 | Quiz | `generate quiz` | `--difficulty [easy\|medium\|hard]`, `--quantity [fewer\|standard\|more]` | .json/.md/.html |
 | Flashcards | `generate flashcards` | `--difficulty [easy\|medium\|hard]`, `--quantity [fewer\|standard\|more]` | .json/.md/.html |
+
+**Video, Format `cinematic`:** erzeugt KI-generiertes Filmmaterial (Veo 3), ignoriert `--style`
+(fester Stil), dauert laut CLI ca. 30 bis 40 Minuten und **benötigt Google AI Ultra**. Alias-Befehl:
+`generate cinematic-video` (identisch zu `generate video --format cinematic`, `--format` ist dort
+fest verdrahtet). Download entsprechend über `download cinematic-video` (Alias von `download video`).
 
 ## JSON-Output
 
@@ -140,10 +144,10 @@ notebooklm ask "Was ist X?" --json
 
 ## Workflow: Research zu Podcast
 
-1. `notebooklm create "Research: [Thema]"` — bei Fehler: `notebooklm login`
-2. `notebooklm source add` für jede URL/Datei — bei Fehler: warnen, weitermachen
-3. `notebooklm source list --json` bis alle status=READY — nötig vor Generation
-4. `notebooklm generate audio "Fokus auf [Aspekt]"` — bei Rate Limit: 5 Min warten
+1. `notebooklm create "Research: [Thema]"`, bei Fehler: `notebooklm login`
+2. `notebooklm source add` für jede URL/Datei, bei Fehler: warnen, weitermachen
+3. `notebooklm source list --json` bis alle status=READY, nötig vor Generation
+4. `notebooklm generate audio "Fokus auf [Aspekt]"`, bei Rate Limit: 5 Min warten
 5. Artifact-ID merken
 6. `notebooklm artifact list` für Status prüfen
 7. `notebooklm download audio ./podcast.mp3` wenn fertig

@@ -8,14 +8,14 @@
 
 **Deutsch** | [🇬🇧 English](README.en.md)
 
-Automatisiere **Google NotebookLM** über die Kommandozeile — Notebooks anlegen, Quellen hinzufügen, Web-Research starten, mit deinen Quellen chatten und Podcasts (Audio Overviews), Reports (inkl. Blog-Post), Videos, Quizze, Flashcards und mehr generieren.
+Automatisiere **Google NotebookLM** über die Kommandozeile: Notebooks anlegen, Quellen hinzufügen, Web-Research starten, mit deinen Quellen chatten und Podcasts (Audio Overviews), Reports (inkl. Blog-Post), Videos, Quizze, Flashcards und mehr generieren.
 
 Das Repo besteht aus zwei schlanken Teilen rund um die CLI [`notebooklm-py`](https://github.com/teng-lin/notebooklm-py):
 
-- **[`SKILL.md`](SKILL.md)** — ein Skill für **Claude Code**, damit Claude die NotebookLM-Befehle autonom und regelkonform ausführt („Erstelle ein Notebook, lade diese URLs rein und mach einen Podcast daraus").
-- **[`USER-HANDBOOK.md`](USER-HANDBOOK.md)** — ein ausführliches, einsteigerfreundliches Handbuch mit allen Befehlen, Beispielen und Fehlerbehebung.
+- **[`SKILL.md`](SKILL.md)**: ein Skill für **Claude Code**, damit Claude die NotebookLM-Befehle autonom und regelkonform ausführt („Erstelle ein Notebook, lade diese URLs rein und mach einen Podcast daraus“).
+- **[`USER-HANDBOOK.md`](USER-HANDBOOK.md)**: ein ausführliches, einsteigerfreundliches Handbuch mit allen Befehlen, Beispielen und Fehlerbehebung.
 
-> ⚠️ **Wichtig — kein offizielles Google-Produkt:** Dies ist **nicht** von Google lizenziert und **nicht** mit Google verbunden. NotebookLM hat keine offizielle Consumer-API; `notebooklm-py` nutzt eine reverse-engineerte, undokumentierte Schnittstelle, die brechen kann, wenn Google etwas ändert. Die Automatisierung eines Kontos verstößt möglicherweise gegen Googles Nutzungsbedingungen und **kann zur Sperrung deines Google-Kontos führen**. Nutzung auf eigenes Risiko — am besten mit einem **dedizierten Zweitkonto**, niemals mit einem Konto, dessen Verlust wehtäte, und keine geschäftskritischen oder sensiblen Inhalte.
+> ⚠️ **Wichtig, kein offizielles Google-Produkt:** Dies ist **nicht** von Google lizenziert und **nicht** mit Google verbunden. NotebookLM hat keine offizielle Consumer-API; `notebooklm-py` nutzt eine reverse-engineerte, undokumentierte Schnittstelle, die brechen kann, wenn Google etwas ändert. Die Automatisierung eines Kontos verstößt möglicherweise gegen Googles Nutzungsbedingungen und **kann zur Sperrung deines Google-Kontos führen**. Nutzung auf eigenes Risiko, am besten mit einem **dedizierten Zweitkonto**, niemals mit einem Konto, dessen Verlust wehtäte, und keine geschäftskritischen oder sensiblen Inhalte.
 
 ---
 
@@ -26,10 +26,10 @@ Das Repo besteht aus zwei schlanken Teilen rund um die CLI [`notebooklm-py`](htt
 | Notebooks | erstellen, auflisten, auswählen, löschen |
 | Quellen | URLs, YouTube, PDFs, Word, Audio, Video, Bilder hinzufügen; automatische Web-Research |
 | Chat | Fragen an die Quellen stellen, Antworten inkl. Quellenangaben, als Notiz speichern |
-| Generierung | Podcast (Audio Overview), Video, Report (Briefing / Study Guide / Blog-Post), Quiz, Flashcards, Slide-Deck, Infografik, Mind-Map, Datentabelle |
+| Generierung | Podcast (Audio Overview), Video (inkl. Cinematic-Videos mit Google AI Ultra), Report (Briefing / Study Guide / Blog-Post), Quiz, Flashcards, Slide-Deck, Infografik, Mind-Map, Datentabelle |
 | Export | Audio (.mp3), Video (.mp4), Slides (.pdf/.pptx), Reports (.md), Quiz/Flashcards (.json/.md/.html), CSV, PNG |
 
-Audio & Reports unterstützen **Format**, **Länge**, **Ausgabesprache** (z. B. Deutsch) und **Custom-Prompts** — z. B. ein *Brief*-Podcast auf Deutsch oder ein *Blog-Post*-Report. Einige Export-Formate (bearbeitbare PPTX, Quiz/Flashcards als JSON/MD, Mind-Map als JSON) gibt es **nur per CLI**, nicht in der Web-UI.
+Audio & Reports unterstützen **Format**, **Länge**, **Ausgabesprache** (z. B. Deutsch) und **Custom-Prompts**, z. B. ein *Brief*-Podcast auf Deutsch oder ein *Blog-Post*-Report. Einige Export-Formate (bearbeitbare PPTX, Quiz/Flashcards als JSON/MD, Mind-Map als JSON) gibt es **nur per CLI**, nicht in der Web-UI.
 
 ---
 
@@ -64,7 +64,7 @@ pip install -r requirements.txt
 
 ## Authentifizierung (einmalig)
 
-Der folgende Befehl öffnet dein installiertes Chrome. Melde dich mit deinem NotebookLM-Google-Konto an — die Sitzung wird automatisch gespeichert (unter `~/.notebooklm/`).
+Der folgende Befehl öffnet dein installiertes Chrome. Melde dich mit deinem NotebookLM-Google-Konto an, die Sitzung wird automatisch gespeichert (unter `~/.notebooklm/`).
 
 ```bash
 notebooklm login --browser chrome
@@ -81,7 +81,13 @@ notebooklm auth check --test
 
 ## Nutzung als Claude-Code-Skill (optional)
 
-Damit Claude Code die Befehle kennt, lege [`SKILL.md`](SKILL.md) in dein Claude-Skills-Verzeichnis:
+Am einfachsten installiert die CLI den Skill selbst:
+
+```bash
+notebooklm skill install
+```
+
+Alternativ manuell, falls du [`SKILL.md`](SKILL.md) direkt aus diesem Repo nutzen willst:
 
 ```bash
 mkdir -p ~/.claude/skills/notebooklm
@@ -90,7 +96,7 @@ cp SKILL.md ~/.claude/skills/notebooklm/SKILL.md
 
 Danach kannst du Claude in normaler Sprache bitten:
 
-> „Erstelle ein NotebookLM-Notebook ‚KI-Grundlagen', füge diese drei URLs als Quellen hinzu, generiere ein Quiz mit mittlerem Schwierigkeitsgrad und einen kurzen Podcast auf Deutsch, und lade alles herunter."
+> „Erstelle ein NotebookLM-Notebook ‚KI-Grundlagen‘, füge diese drei URLs als Quellen hinzu, generiere ein Quiz mit mittlerem Schwierigkeitsgrad und einen kurzen Podcast auf Deutsch, und lade alles herunter.“
 
 Der Skill bringt sinnvolle Autonomie-Regeln mit (lesende Befehle laufen automatisch, destruktive und lang laufende Aktionen fragen vorher nach).
 
@@ -119,7 +125,7 @@ notebooklm generate report --format blog-post -n <notebook_id> --language de --w
 notebooklm download report ./report.md -n <notebook_id>
 ```
 
-Die Generierung läuft asynchron und dauert je nach Artefakt einige Minuten. Mit `--wait` blockiert der Befehl bis zur Fertigstellung; alternativ mit `notebooklm artifact list` pollen.
+Die Generierung läuft asynchron und dauert je nach Artefakt einige Minuten (Cinematic-Videos rund 30 bis 40 Minuten). Mit `--wait` blockiert der Befehl bis zur Fertigstellung; alternativ mit `notebooklm artifact list` pollen.
 
 > Die vollständige Befehlsreferenz steht in [`USER-HANDBOOK.md`](USER-HANDBOOK.md) und [`SKILL.md`](SKILL.md).
 
@@ -128,8 +134,8 @@ Die Generierung läuft asynchron und dauert je nach Artefakt einige Minuten. Mit
 ## Sicherheit & Hinweise
 
 - Die CLI handelt **im Namen deines eingeloggten Google-Kontos**. Bevorzugt ein dediziertes Konto nutzen und keine sensiblen Inhalte hochladen.
-- Bei **parallelen Abläufen** immer `-n <notebook_id>` statt `notebooklm use` verwenden — sonst kollidieren die Prozesse am gemeinsamen Login-Profil. Für zuverlässige Automatisierung die Befehle **seriell** ausführen.
-- Downloads landen dort, wo du sie hinschreibst — halte Ausgabe-Pfade bewusst innerhalb eines Projektordners.
+- Bei **parallelen Abläufen** immer `-n <notebook_id>` statt `notebooklm use` verwenden, sonst kollidieren die Prozesse am gemeinsamen Login-Profil. Für zuverlässige Automatisierung die Befehle **seriell** ausführen.
+- Downloads landen dort, wo du sie hinschreibst, halte Ausgabe-Pfade bewusst innerhalb eines Projektordners.
 
 ---
 
@@ -138,18 +144,18 @@ Die Generierung läuft asynchron und dauert je nach Artefakt einige Minuten. Mit
 | Symptom | Lösung |
 |---------|--------|
 | `notebooklm: command not found` | venv aktivieren bzw. `python -m notebooklm …` mit dem venv-Python aufrufen. |
-| `auth check` schlägt fehl / „Unauthorized" | `notebooklm login --browser chrome` erneut ausführen (Sitzung abgelaufen). |
+| `auth check` schlägt fehl / „Unauthorized“ | `notebooklm login --browser chrome` erneut ausführen (Sitzung abgelaufen). |
 | Login schlägt fehl (kein Browser) | Sicherstellen, dass `playwright` in der venv installiert ist und Chrome vorhanden ist (`--browser chrome`). |
 | Zwei Python-Versionen auf dem Rechner | Immer den `python` der venv verwenden (venv aktivieren oder vollen Pfad angeben). |
-| Generierung scheint zu hängen | Sie dauert Minuten; mit `notebooklm artifact list` pollen oder `--wait` nutzen. |
-| „Rate limit" / zu viele Anfragen | Ein paar Minuten warten und erneut versuchen. |
-| Gestern lief es, heute nicht | Google hat evtl. etwas geändert: `pip install --upgrade notebooklm-py`, dann `notebooklm auth check --test`. |
+| Generierung scheint zu hängen | Die meisten Artefakte brauchen wenige Minuten, Cinematic-Videos bis zu 40; mit `notebooklm artifact list` pollen oder `--wait` nutzen. |
+| „Rate limit“ / zu viele Anfragen | Ein paar Minuten warten und erneut versuchen. |
+| Gestern lief es, heute nicht | Google hat evtl. etwas geändert: `pip install --upgrade "notebooklm-py<0.9"`, dann `notebooklm auth check --test`. |
 
 ---
 
 ## Kompatibilität
 
-Entwickelt und getestet mit **`notebooklm-py` 0.6.x**. Da NotebookLM eine inoffizielle Schnittstelle ist, kann sich das Verhalten mit neueren Versionen ändern. Bei Problemen die aktuelle CLI-Oberfläche prüfen:
+Entwickelt und getestet mit **`notebooklm-py` 0.8.x**. Da NotebookLM eine inoffizielle Schnittstelle ist, kann sich das Verhalten mit neueren Versionen ändern. Bei Problemen die aktuelle CLI-Oberfläche prüfen:
 
 ```bash
 notebooklm --help
@@ -160,6 +166,6 @@ notebooklm <befehl> --help
 
 ## Lizenz
 
-**Public Domain** — freigegeben unter [The Unlicense](https://unlicense.org). Keine Bedingungen: frei kopieren, ändern, nutzen, verkaufen, weitergeben — für jeden Zweck. Siehe [LICENSE](LICENSE). Die zugrundeliegende `notebooklm-py`-CLI hat ihre eigene Lizenz.
+**Public Domain**, freigegeben unter [The Unlicense](https://unlicense.org). Keine Bedingungen: frei kopieren, ändern, nutzen, verkaufen, weitergeben, für jeden Zweck. Siehe [LICENSE](LICENSE). Die zugrundeliegende `notebooklm-py`-CLI hat ihre eigene Lizenz.
 
 NotebookLM ist ein Produkt von Google. Dieses Projekt ist nicht mit Google verbunden.
